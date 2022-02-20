@@ -17,7 +17,8 @@ checks:
   vehicle-flight: true
 # Should we log the players' coordinates in console? Default is true.
 log-player-login-location: true
-# How many bees should a hive contain? Default respects vanilla (3).
+# How many bees should a hive contain? It may help
+# reducing hive ticking. Default respects vanilla (3).
 max-bees-in-hive: 3
 sign:
   # Should a player with the 'purpur.sign.edit' permission
