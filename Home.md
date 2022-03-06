@@ -38,6 +38,8 @@ fast-speed-check: true
 criterion-trigger:
   enter-block: true
   tick: true
+  # This one is tricky. Location, if disabled, won't give you any
+  # advancement related to structures (Strongholds for example).
   location: true
 # Should we run the metrics service at server start? Default is false.
 enable-server-metrics: false
