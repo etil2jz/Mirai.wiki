@@ -41,8 +41,8 @@ criterion-trigger:
   # This one is tricky. Location, if disabled, won't give you any
   # advancement related to structures (Strongholds for example).
   location: true
-# Should we run the metrics service at server start? Default is false.
-enable-server-metrics: false
+# Should we run the metrics service at server start? Default is true.
+enable-server-metrics: true
 # Should we use a different 'Math.round' function that provides an equivalent result faster
 # by ~1.27x. It may change some behaviors requiring exact results. Default is false.
 use-risky-mathround-opt: false
