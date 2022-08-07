@@ -2,57 +2,70 @@ Welcome to the Mirai wiki!
 
 ## Configuration Guide
 ```yml
-# This is the main configuration file for options provided by Mirai.
-
-verbose: false
-logger:
-  # Remove useless logging messages in console. Default is true.
-  suppress-init-legacy-material-errors: true
-  suppress-ignored-advancement-warnings: true
-  suppress-unrecognized-recipe-errors: true
-checks:
-  # Should we use the vanilla anticheat to
-  # check flight and vehicle flight? Default is true.
-  flight: true
-  vehicle-flight: true
-# Should we log the players' coordinates in console? Default is true.
-log-player-login-location: true
-# How many bees should a hive contain? It may help
-# reducing hive ticking. Default respects vanilla (3).
+# Mirai Configuration
+# Join our Discord at https://discord.gg/DdH6Yfu9gM
+# Download new builds at https://ci.codemc.io/job/etil2jz/job/Mirai-1.19/lastSuccessfulBuild/
+info:
+  
+  version: '2.0'
+# This value defines how many bees can fit in a hive.
+# Allowing more bees in a hive can reduce the number of ticking hives.
 max-bees-in-hive: 3
-sign:
-  # Should a player with the 'purpur.sign.edit' permission
-  # be able to edit a sign by right clicking? Default is false.
-  right-click-edit: false
-  # Should a player with the 'purpur.sign.color' permission
-  # be able to use colors on signs? Default is false.
-  allow-colors: false
-# Should entities use Nether and End portals? Even if false doesn't respect vanilla,
-# it could help with entity lag machines or potential dupes. Default is true.
+# Whether or not players can reset portal cooldown by
+# walking to another block in case they are stuck.
+player-fix-stuck-in-portal: false
+# Whether or not entities should be able to use portals.
 entities-can-use-portals: true
-# Should we perform an entire entity speed check even for obvious
-# returns or skip them and set the correct value directly? Default is true.
-fast-speed-check: true
-# Should we tick expensive datapack checks or skip them?
-# Safely disable them if you DON'T use datapacks. Default is true.
-criterion-trigger:
-  enter-block: true
-  tick: true
-  # This one is tricky. Location, if disabled, won't give you any
-  # advancement related to structures (Strongholds for example).
-  location: true
-# Should we run the metrics service at server start? Default is true.
-enable-server-metrics: true
-# Should we use a different 'Math.round' function that provides an equivalent result faster
-# by ~1.27x. It may change some behaviors requiring exact results. Default is false.
-use-risky-mathround-opt: false
-# Should we fix a bug stucking players in portals? Default is true.
-player-fix-stuck-in-portal: true
-# Should we use a more reliable keepalive function for players with a poor
-# connection? It may help them to timeout less often. Default is true.
+# Whether or not server should animate enchantment table book.
+# Disabling it can save MSPT, especially with quite a lot of enchantment tables.
+enchantment-table-book-animation-tick: false
+# Whether or not player login location should be written in logs.
+log-player-login-location: true
+checks:
+  # Whether or not vanilla anticheat should check for players flying.
+  flight: true
+  # Whether or not vanilla anticheat should check for passengers flying.
+  vehicle-flight: true
+logger:
+  # Whether or not server should stop saying
+  # 'Initializing Legacy Material Support. Unless you have legacy plugins and/or data this is a bug!'
+  suppress-init-legacy-material-errors: false
+  # Whether or not server should stop saying
+  # 'Ignored advancement '{}' in progress file {} - it doesn't exist anymore?'
+  suppress-ignored-advancement-warnings: false
+  # Whether or not server should stop saying
+  # 'Tried to load unrecognized recipe: {} removed now.'
+  suppress-unrecognized-recipe-errors: false
+  # Whether or not server should stop saying
+  # 'Detected setBlock in a far chunk.'
+  suppress-setblock-in-far-chunk-errors: false
+  # Whether or not server should stop saying
+  # '{} sent expired chat: '{}'. Is the client/server system time unsynchronized?'
+  suppress-sent-expired-chat: false
+# Whether or not server should use an alternative keepalive algorithm.
+# This can drastically reduce players timeouts due to a bad connection.
 use-alternate-keepalive: true
-# Should we skip sending useless entity packets to players? It reduces
-# bandwidth, pps, and helps players with a poor connection. Default is true.
+# This value defines how often a map refresh, in tick.
+# A second is 20 ticks.
+map-update-interval: 5
+# Whether or not server should use a faster method
+# to check when entity delta movement is null.
+fast-speed-check: true
+# Whether or not players should be able to report chat messages.
+# It also disables the popup when joining a server without
+# 'secure chat', such as offline-mode servers.
+disable-chat-reports: false
+# Whether or not Math.round should be replaced by a faster version.
+optimize-math-round: true
+# Whether or not Math.hypot should be replaced by a faster version.
+optimize-math-hypot: true
+criterion-trigger:
+  # Whether or not server should listen to block enter triggers.
+  enter-block: true
+  # Whether or not server should listen to tick triggers.
+  tick: true
+  # Whether or not server should listen to location triggers.
+  location: true
+# Whether or not server should send entity packets with null movements.
 dont-send-useless-entity-packets: true
-config-version: 1
 ```
